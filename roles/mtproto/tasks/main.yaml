@@ -1,0 +1,39 @@
+- name: Create mtproto directory
+  file:
+    path: "~/{{ mtproto_directory }}"
+    state: directory
+
+- name: Prepare docker-compose
+  ansible.builtin.template:
+    src: templates/docker-compose.j2
+    dest: ~/{{ mtproto_directory }}/docker-compose.yaml
+
+- name: Check if config exists
+  stat:
+    path: "~/{{ mtproto_directory }}/telemt.toml"
+  register: config_stat
+
+- name: Generate random secret
+  command: openssl rand -hex 16
+  register: secret_gen
+  changed_when: false
+  when: not config_stat.stat.exists
+
+- set_fact:
+    mtproto_secret: "{{ secret_gen.stdout }}"
+  when: not config_stat.stat.exists
+
+- name: Prepare mtproto config
+  ansible.builtin.template:
+    src: templates/telemt.toml.j2
+    dest: ~/{{ mtproto_directory }}/telemt.toml
+  when: not config_stat.stat.exists
+
+- name: Start Docker services
+  community.docker.docker_compose_v2:
+    project_src: ~/{{ mtproto_directory }}/
+
+- name: Restart MTProto
+  community.docker.docker_compose_v2:
+    project_src: ~/{{ mtproto_directory }}/
+    state: restarted

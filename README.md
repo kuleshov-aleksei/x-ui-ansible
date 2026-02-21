@@ -12,6 +12,7 @@ This playbook:
 - Automatically configures x-ui: script updates panel port, panel url, admin password, initial xray-config with my personal preferences like blocking connection to Russia, etc
 - Configures telegram notifications
 - Optionally installs openspeedtest
+- Installs MTProto docker container
 
 # Usage
 
@@ -24,8 +25,8 @@ ansible-galaxy role install geerlingguy.certbot geerlingguy.docker
 ```
 
 > [!IMPORTANT]
-> Change global variables inside of `group_vars/vps.yaml`
-> Change inventory in `inventory.ini`: fill IP address of your VPS
+> Change global variables inside of `group_vars/vps.yaml`  
+> Change inventory in `inventory.ini`: fill IP address of your VPS  
 > Change per-host variables inside of `host_vars/<host>.yaml`
 
 Set up secrets for telegram:
@@ -42,7 +43,7 @@ Set up secrets for telegram:
 Run playbook:
 
 ```
-ansible-playbook -i inventory.ini playbook.yaml -e @secrets_file.enc --ask-vault-pass --tags="requirements,nginx,configure-xray"
+ansible-playbook -i inventory.ini playbook.yaml -e @secrets_file.enc --ask-vault-pass --tags="requirements,nginx,configure-xray,mtproto"
 ```
 
 You will be asked for password. Use password for encrypted secrets storage

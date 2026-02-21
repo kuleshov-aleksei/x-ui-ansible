@@ -98,3 +98,14 @@
     - speedtest_teardown
   tags:
     - stop_debug
+
+- name: Setup MTProto
+  hosts: vps
+  become: true
+  vars:
+    mtproto_directory: mtproto
+    mtproto_image: "whn0thacked/telemt-docker:3.0.0"
+  roles:
+    - mtproto
+  tags:
+    - mtproto

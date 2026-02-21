@@ -1,2 +1,4 @@
 domain: beer.encamy.com
 nginx_upstream_website: www.omfgdogs.com
+mtproto_public_ip: 85.137.165.174
+mtproto_upstream_website: www.omfgdogs.com
