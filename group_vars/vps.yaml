@@ -1,0 +1,11 @@
+admin_email: admin@encamy.com
+
+certbot_admin_email: "{{ admin_email }}"
+certbot_certs:
+  - email: "{{ admin_email }}"
+    webroot: "/var/www/html"
+    domains:
+      - "{{ domain }}"
+
+nginx_hostname: "{{ domain }}"
+xui_hostname: "{{ domain }}"

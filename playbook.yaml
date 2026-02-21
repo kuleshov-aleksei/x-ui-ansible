@@ -8,18 +8,12 @@
     certbot_auto_renew_hour: "3"
     certbot_auto_renew_minute: "30"
     certbot_auto_renew_options: "--quiet"
-    certbot_admin_email: admin@encamy.com
     certbot_create_extra_args: ""
     certbot_create_if_missing: true
     certbot_create_method: standalone
     certbot_hsts: true
     certbot_create_standalone_stop_services: []
     certbot_create_command: "{{ certbot_script }} certonly --standalone --noninteractive --key-type ecdsa --agree-tos --email {{ cert_item.email | default(certbot_admin_email) }} -d {{ cert_item.domains | join(',') }}"
-    certbot_certs:
-      - email: admin@encamy.com
-        webroot: "/var/www/html"
-        domains:
-          - duck.encamy.com
   tags:
     - requirements
   roles:
@@ -54,10 +48,8 @@
   hosts: vps
   become: true
   vars:
-    nginx_hostname: duck.encamy.com
     nginx_directory: nginx-server
     nginx_image: "nginx:1.27.2"
-    nginx_upstream_website: www.omfgdogs.com
   roles:
     - nginx
   tags:
@@ -68,7 +60,6 @@
   become: true
   vars:
     xui_image: "ghcr.io/alireza0/x-ui:1.9.1"
-    xui_hostname: duck.encamy.com
     xui_directory: x-ui
   roles:
     - xray

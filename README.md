@@ -11,34 +11,33 @@ This playbook:
 - Installs x-ui from alireza0
 - Automatically configures x-ui: script updates panel port, panel url, admin password, initial xray-config with my personal preferences like blocking connection to Russia, etc
 - Configures telegram notifications
+- Optionally installs openspeedtest
 
 # Usage
+
+## Configuration
 
 First of all, install ansible and external roles:
 
 ```
-ansible-galaxy role install geerlingguy.certbot
-ansible-galaxy role install geerlingguy.docker
+ansible-galaxy role install geerlingguy.certbot geerlingguy.docker
 ```
 
-Change variables inside of `playbook.yml`. Especially `xui_hostname` and certbot domain and admin email:
-
-| variable | description |
-|----------|-------------|
-| certbot_admin_email | your email address |
-| certbot_certs.email | your email address |
-| certbot_certs.domains | your domain |
-| xui_hostname | your domain |
-| socks_username (inside secrets file) | username for socks5 proxy |
-| socks_password (inside secrets file) | password for socks5 proxy |
-
-Change inventory in `inventory.ini`: fill IP address of your VPS
+> [!IMPORTANT]
+> Change global variables inside of `group_vars/vps.yaml`
+> Change inventory in `inventory.ini`: fill IP address of your VPS
+> Change per-host variables inside of `host_vars/<host>.yaml`
 
 Set up secrets for telegram:
 1. Copy `secrets_file.enc.template` to `secrets_file.enc`
 2. Fill you telegram bot token - can be obtained from @botfather
 3. Fill you id - can be obtained from @userinfobot
 4. Execute `ansible-vault encrypt secrets_file.enc` and set your password
+
+> [!TIP]
+> Run playbook only on one host at a time because multiple bots can't use the same token
+
+## Execution
 
 Run playbook:
 
@@ -54,6 +53,7 @@ Panel url and credentials will be shown in the output of the ansible script:
 
 Panel should be fully ready to configure inbounds. Select your desired domain for masking and start using VPN :)
 
+## Steps after installation
 # Inbounds configuration
 
 Configure inbounds according to your preferences. Some tips while configuring vless:
