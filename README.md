@@ -52,6 +52,11 @@ Panel url and credentials will be shown in the output of the ansible script:
 
 ![credentials](./images/credentials.png)
 
+MTProto link will be shown like here:
+
+![mtproto-link](./images/mtproto-link.png)
+
+
 Panel should be fully ready to configure inbounds. Select your desired domain for masking and start using VPN :)
 
 ## Steps after installation

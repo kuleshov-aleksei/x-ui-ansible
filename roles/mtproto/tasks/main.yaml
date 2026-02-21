@@ -37,3 +37,16 @@
   community.docker.docker_compose_v2:
     project_src: ~/{{ mtproto_directory }}/
     state: restarted
+
+- name: Wait for container to start
+  pause:
+    seconds: 3
+
+- name: Get MTProto proxy URL
+  command: docker logs telemt
+  register: docker_logs
+  changed_when: false
+
+- name: Show MTProto proxy URL
+  debug:
+    msg: "{{ docker_logs.stdout | regex_search('tg://proxy\\?[^\\s]+') }}"
