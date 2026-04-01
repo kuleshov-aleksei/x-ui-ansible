@@ -10,7 +10,7 @@
 
 - name: Check if config exists
   stat:
-    path: "~/{{ mtproto_directory }}/telemt.toml"
+    path: "~/{{ mtproto_directory }}/config.toml"
   register: config_stat
 
 - name: Generate random secret
@@ -25,8 +25,8 @@
 
 - name: Prepare mtproto config
   ansible.builtin.template:
-    src: templates/telemt.toml.j2
-    dest: ~/{{ mtproto_directory }}/telemt.toml
+    src: templates/config.toml.j2
+    dest: ~/{{ mtproto_directory }}/config.toml
   when: not config_stat.stat.exists
 
 - name: Start Docker services

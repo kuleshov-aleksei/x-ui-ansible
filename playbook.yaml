@@ -103,8 +103,8 @@
   hosts: vps
   become: true
   vars:
-    mtproto_directory: mtproto
-    mtproto_image: "whn0thacked/telemt-docker:3.0.0"
+    mtproto_directory: telemt
+    mtproto_image: "ghcr.io/telemt/telemt:3.3.36"
   roles:
     - mtproto
   tags:

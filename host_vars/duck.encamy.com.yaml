@@ -1,2 +1,8 @@
 domain: duck.encamy.com
 nginx_upstream_website: www.omfgdogs.com
+# IP/Domain which will be shown in tg url
+mtproto_public_ip: duck.encamy.com
+# Which TLS certificate to use. Choose popular website
+mtproto_upstream_website: reddit.com
+# Category of users that will be automatically generated if needed
+mtproto_default_user: my_ducks
