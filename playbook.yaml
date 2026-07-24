@@ -49,7 +49,7 @@
   become: true
   vars:
     nginx_directory: nginx-server
-    nginx_image: "nginx:1.27.2"
+    nginx_image: "nginx:1.31.2"
   roles:
     - nginx
   tags:
@@ -59,7 +59,7 @@
   hosts: vps
   become: true
   vars:
-    xui_image: "ghcr.io/alireza0/x-ui:1.9.1"
+    xui_image: "ghcr.io/alireza0/x-ui:1.11.1"
     xui_directory: x-ui
   roles:
     - xray
@@ -104,7 +104,7 @@
   become: true
   vars:
     mtproto_directory: telemt
-    mtproto_image: "ghcr.io/telemt/telemt:3.3.36"
+    mtproto_image: "ghcr.io/telemt/telemt:3.4.25"
   roles:
     - mtproto
   tags:
