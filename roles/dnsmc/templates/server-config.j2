@@ -1,0 +1,38 @@
+listen: "0.0.0.0:25565"
+suffix: ".mc"
+cache:
+  size: 2048
+  ttl: 5m
+  negativeTtl: 30s
+logging:
+  queries: true
+  performance: true
+  analytics: true
+  interval: 60s
+upstreams:
+  - name: "1.1.1.1-tcp"
+    type: tcp
+    addr: "1.1.1.1:53"
+    priority: 5
+    timeout: 2s
+  - name: "cloudflare-doh"
+    type: doh
+    url: "https://cloudflare-dns.com/dns-query"
+    priority: 10
+    timeout: 2s
+  - name: "google-doh"
+    type: doh
+    url: "https://dns.google/dns-query"
+    priority: 15
+    timeout: 2s
+  - name: "cloudflare-dot"
+    type: dot
+    addr: "1.1.1.1:853"
+    sni: "cloudflare-dns.com"
+    priority: 6
+    timeout: 2s
+security:
+  passphrase: "{{dnsmc_passphrase}}"
+  rateLimit: 100
+  maxConnections: 1024
+  maxFrameSize: 4096

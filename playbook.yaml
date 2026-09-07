@@ -109,3 +109,13 @@
     - mtproto
   tags:
     - mtproto
+
+- name: Setup DNSMC
+  hosts: vps
+  become: true
+  vars:
+    dnsmc_directory: dnsmc
+  roles:
+    - dnsmc
+  tags:
+    - dnsmc

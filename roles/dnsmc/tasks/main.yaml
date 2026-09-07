@@ -1,0 +1,24 @@
+- name: Git checkout
+  ansible.builtin.git:
+    repo: 'https://github.com/kuleshov-aleksei/dns-over-minecraft.git'
+    dest: "~/{{ dnsmc_directory }}"
+    version: master
+  environment:
+    GIT_TERMINAL_PROMPT: 0
+
+- name: Template server config
+  ansible.builtin.template:
+    src: templates/server-config.j2
+    dest: ~/{{ dnsmc_directory }}/main_config.yaml
+
+- name: Generate random minecraft server
+  command: ~/{{ dnsmc_directory }}/bootstrap/create_server_config.sh -o ~/{{ dnsmc_directory }}/server_override.yaml -f --server-only
+
+- name: Join configs
+  ansible.builtin.shell:
+    cmd: "cat ~/{{ dnsmc_directory }}/server_override.yaml ~/{{ dnsmc_directory }}/main_config.yaml > ~/{{ dnsmc_directory }}/config.yaml"
+
+- name: Start dnsmc docker service
+  community.docker.docker_compose_v2:
+    project_src: ~/{{ dnsmc_directory }}/
+    build: "always"
