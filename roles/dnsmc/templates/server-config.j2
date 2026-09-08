@@ -5,10 +5,10 @@ cache:
   ttl: 5m
   negativeTtl: 30s
 logging:
-  queries: true
+  queries: false
   performance: true
   analytics: true
-  interval: 60s
+  interval: 1800s
 upstreams:
   - name: "1.1.1.1-tcp"
     type: tcp
