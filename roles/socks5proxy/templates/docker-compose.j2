@@ -7,5 +7,5 @@ services:
       PROXY_PASSWORD: {{ socks_password }}
       PROXY_PORT: 1080
     ports:
-      - {{ socks_port }}:1080
+      - "0.0.0.0:{{ socks_port }}:1080"
     restart: unless-stopped

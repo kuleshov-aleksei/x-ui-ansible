@@ -73,6 +73,10 @@
     socks_image: "serjs/go-socks5-proxy:latest"
     socks_directory: socks5
     socks_port: 47261
+    socks_allowed_ips:
+      - 91.223.93.254
+      - 91.223.93.255
+      - 91.122.51.247
   roles:
     - socks5proxy
   tags:

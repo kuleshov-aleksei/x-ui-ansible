@@ -8,6 +8,34 @@
     src: templates/docker-compose.j2
     dest: ~/{{ socks_directory }}/docker-compose.yaml
 
+- name: Ensure Docker is running
+  ansible.builtin.service:
+    name: docker
+    state: started
+
+- name: Prepare socks5 firewall script
+  ansible.builtin.template:
+    src: templates/firewall.sh.j2
+    dest: /usr/local/sbin/socks5-firewall.sh
+    mode: "0755"
+
+- name: Prepare socks5 firewall service
+  ansible.builtin.template:
+    src: templates/socks5-firewall.service.j2
+    dest: /etc/systemd/system/socks5-firewall.service
+    mode: "0644"
+
+- name: Apply socks5 firewall rules
+  ansible.builtin.command: /usr/local/sbin/socks5-firewall.sh
+  changed_when: false
+
+- name: Enable socks5 firewall service
+  ansible.builtin.systemd:
+    name: socks5-firewall.service
+    enabled: true
+    state: started
+    daemon_reload: true
+
 - name: Start Docker services
   community.docker.docker_compose_v2:
     project_src: ~/{{ socks_directory }}/

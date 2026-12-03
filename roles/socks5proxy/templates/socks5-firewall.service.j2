@@ -1,0 +1,12 @@
+[Unit]
+Description=Restrict socks5 proxy port to allowed IPs
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/socks5-firewall.sh
+
+[Install]
+WantedBy=multi-user.target
