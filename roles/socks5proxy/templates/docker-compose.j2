@@ -6,6 +6,7 @@ services:
       PROXY_USER: {{ socks_username }}
       PROXY_PASSWORD: {{ socks_password }}
       PROXY_PORT: 1080
+      ALLOWED_IPS: "{{ socks_allowed_ips | join(',') }}"
     ports:
       - "0.0.0.0:{{ socks_port }}:1080"
     restart: unless-stopped

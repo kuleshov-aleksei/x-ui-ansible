@@ -13,7 +13,7 @@ This playbook:
 - Configures telegram notifications
 - Optionally installs openspeedtest
 - Installs MTProto docker container
-- Installs a SOCKS5 proxy restricted to an IP allowlist via iptables (`DOCKER-USER` chain)
+- Installs a SOCKS5 proxy restricted to an IP allowlist (`ALLOWED_IPS`)
 
 # Usage
 
@@ -39,7 +39,7 @@ Set up secrets for telegram:
 > [!TIP]
 > Run playbook only on one host at a time because multiple bots can't use the same token
 
-The SOCKS5 proxy (`configure-socks5` tag) only accepts connections from the IPs listed in `socks_allowed_ips` inside `playbook.yaml`. The allowlist is enforced with iptables rules in Docker's `DOCKER-USER` chain, because Docker-published ports bypass `ufw`/`INPUT`. A `socks5-firewall.service` oneshot unit re-applies the rules after every reboot.
+The SOCKS5 proxy (`configure-socks5` tag) only accepts connections from the IPs listed in `socks_allowed_ips` inside `playbook.yaml`. The allowlist is passed to the container as `ALLOWED_IPS` (comma-separated, exact IPs only — CIDR is not supported). An empty list would disable the restriction, so the playbook refuses to run with an empty list.
 
 To change who can use the proxy, edit `socks_allowed_ips` and rerun the playbook with the `configure-socks5` tag. The proxy listens on `socks_port` (IPv4 only).
 
